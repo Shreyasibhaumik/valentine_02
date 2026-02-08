@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Week 💖</title>
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  text-align:center;
+}
+h1{margin-top:20px;}
+button,a{
+  padding:10px 18px;
+  margin:6px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff2e63;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+.card{
+  width:300px;
+  margin:20px auto;
+  padding:20px;
+  background:rgba(255,255,255,0.25);
+  border-radius:20px;
+}
+.card img{width:100%;border-radius:15px;}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Valentine Week 💖</h1>
+
+<button onclick="show('Rose Day 🌹','images/rose.jpeg')">7 Feb</button>
+<button onclick="show('Propose Day 💍 I LOVE YOUUU','images/propose.jpeg')">8 Feb</button>
+<button onclick="show('Chocolate Day 🍫 ','images/chocolate.jpeg')">9 Feb</button>
+<button onclick="show('Teddy Day 🧸','images/teddy.jpeg')">10 Feb</button>
+<button onclick="show('Promise Day 🤝','images/promise.jpeg')">11 Feb</button>
+<button onclick="show('Hug Day 🤗','images/hug.png')">12 Feb</button>
+<button onclick="show('Kiss Day 😘','images/kiss.jpeg')">13 Feb</button>
+
+<br><br>
+
+<a href="./page3.html">❤️ Valentine’s Day ❤️</a>
+
+<div id="content"></div>
+
+<script>
+function show(name,img){
+  content.innerHTML=`
+    <div class="card">
+      <h3>${name}</h3>
+      <img src="${img}">
+    </div>`;
+}
+</script>
+
+</body>
+</html>

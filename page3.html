@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Valentine’s Day ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:linear-gradient(135deg,#ff4e7a,#ff758c);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+h1{
+  margin-top:30px;
+  font-size:3rem;
+}
+
+.photos{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.photos img{
+  margin:20px;
+  border-radius:12px;
+  animation:float 3s infinite;
+}
+
+/* Side photos smaller */
+.photos img:nth-child(1),
+.photos img:nth-child(3){
+  width:260px;
+  opacity:0.9;
+}
+/* Center photo bigger */
+.photos img:nth-child(2){
+  width:330px;
+  transform:scale(1.05);
+  box-shadow:0 12px 30px rgba(0,0,0,0.35);
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+/* Popup */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.popup-box{
+  background:white;
+  color:#ff2e63;
+  padding:30px;
+  border-radius:20px;
+  width:300px;
+}
+
+.popup-box button{
+  margin-top:15px;
+  padding:8px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff2e63;
+  color:white;
+  cursor:pointer;
+}
+
+/* Music Button */
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:12px 20px;
+  border:none;
+  border-radius:30px;
+  background:#ff004f;
+  color:white;
+  cursor:pointer;
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Happy Valentine’s Day ❤️</h1>
+<p>You are my today, tomorrow & forever 💕</p>
+
+<div class="photos">
+  <img src="./images/valentine01.jpeg">
+  <img src="./images/valentine.jpeg">
+  <img src="./images/valentine02.jpeg">
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h3>My Message 💌 </h3>
+    <p>
+      From the moment you entered my life,  
+      everything became more beautiful ❤️
+    </p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<button class="music-btn" onclick="playMusic()">🎵 Play Music</button>
+
+<audio id="music" loop>
+  <source src="./music/kaise-hua.mpeg">
+</audio>
+
+<script>
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
